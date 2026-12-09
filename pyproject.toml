@@ -3,11 +3,18 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ml-toolkit"
+name = "ml_toolkit"
 version = "0.1.0"
 description = "A lightweight machine learning toolkit built from scratch."
 requires-python = ">=3.10"
 dependencies = ["numpy"]
 
+[project.optional-dependencies]
+test = ["pytest"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["ml_toolkit*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
