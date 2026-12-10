@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="48" viewBox="0 0 1200 48" role="img" aria-label="Beveled glass section divider">
+  <defs>
+    <linearGradient id="bar" x2="1"><stop stop-color="#38bdf8" stop-opacity="0"/><stop offset=".16" stop-color="#38bdf8" stop-opacity=".55"/><stop offset=".48" stop-color="#818cf8" stop-opacity=".76"/><stop offset=".55" stop-color="#f472b6" stop-opacity=".82"/><stop offset=".84" stop-color="#38bdf8" stop-opacity=".48"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient>
+    <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#e0f2fe" stop-opacity=".8"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".08"/></linearGradient>
+    <filter id="shadow" x="-.05" y="-1" width="1.1" height="3"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".6"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <path d="M24 24 118 12H1082L1176 24 1082 36H118Z" fill="#07101d" opacity=".7" filter="url(#shadow)"/>
+  <path d="M28 22 120 13H1080L1172 22 1080 31H120Z" fill="url(#bar)" stroke="url(#edge)" stroke-width="1"/>
+  <path d="M120 13 145 22 120 31M1080 13 1055 22 1080 31" fill="#7dd3fc" fill-opacity=".12" stroke="#93c5fd" stroke-opacity=".55"/>
+  <path d="M470 13 490 22 470 31M730 13 710 22 730 31" fill="#f0abfc" fill-opacity=".17" stroke="#f0abfc" stroke-opacity=".55"/>
+  <path d="M600 10 613 22 600 34 587 22Z" fill="#d9faff" stroke="#67e8f9" stroke-width="1.4" filter="url(#glow)"/>
+  <circle cx="600" cy="22" r="3" fill="#fff"/>
+  <path d="M130 15H1070M150 29H1050" stroke="#effaff" stroke-opacity=".22"/>
+</svg>
