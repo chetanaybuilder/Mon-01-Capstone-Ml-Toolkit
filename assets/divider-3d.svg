@@ -2,7 +2,7 @@
   <defs>
     <linearGradient id="bar" x2="1"><stop stop-color="#38bdf8" stop-opacity="0"/><stop offset=".16" stop-color="#38bdf8" stop-opacity=".55"/><stop offset=".48" stop-color="#818cf8" stop-opacity=".76"/><stop offset=".55" stop-color="#f472b6" stop-opacity=".82"/><stop offset=".84" stop-color="#38bdf8" stop-opacity=".48"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient>
     <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#e0f2fe" stop-opacity=".8"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".08"/></linearGradient>
-    <filter id="shadow" x="-.05" y="-1" width="1.1" height="3"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".6"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="shadow" x="-.05" y="-1" width="1.1" height="3"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="4"/><feComponentTransfer><feFuncA type="linear" slope=".6"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#02040a" flood-opacity=".58"/></filter>
     <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   </defs>
   <path d="M24 24 118 12H1082L1176 24 1082 36H118Z" fill="#07101d" opacity=".7" filter="url(#shadow)"/>

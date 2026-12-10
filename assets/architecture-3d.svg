@@ -6,7 +6,7 @@
     <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#182a43" stop-opacity=".95"/><stop offset=".55" stop-color="#122038" stop-opacity=".93"/><stop offset="1" stop-color="#242443" stop-opacity=".94"/></linearGradient>
     <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#55d9ff"/><stop offset="1" stop-color="#5965a9"/></linearGradient>
     <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#67e8f9" stop-opacity="0"/><stop offset=".45" stop-color="#67e8f9"/><stop offset="1" stop-color="#818cf8" stop-opacity="0"/></linearGradient>
-    <filter id="shadow" x="-.4" y="-.4" width="1.8" height="2"><feGaussianBlur in="SourceAlpha" stdDeviation="10" result="b"/><feOffset dy="9"/><feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="shadow" x="-.4" y="-.4" width="1.8" height="2"><feGaussianBlur in="SourceAlpha" stdDeviation="10" result="b"/><feOffset dy="9"/><feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#02040a" flood-opacity=".5"/></filter>
     <filter id="glow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     <pattern id="mesh" width="22" height="18" patternUnits="userSpaceOnUse"><path d="M0 0H22M0 0V18" fill="none" stroke="#68d9f5" stroke-opacity=".11"/></pattern>
   </defs>
@@ -56,13 +56,13 @@
   <g font-family="Inter,Segoe UI,Arial,sans-serif">
     <g fill="#eaf4ff">
       <text x="704" y="89" font-size="11" font-weight="700" letter-spacing="1.5" fill="#67e8f9">04 / PACKAGE SURFACE</text>
-      <text x="704" y="111" font-size="18" font-weight="700">Tested Python Package &amp; Public API</text>
+      <text x="704" y="111" font-size="16" font-weight="700">Tested Python Package &amp; Public API</text>
       <text x="704" y="159" font-size="11" font-weight="700" letter-spacing="1.5" fill="#f9a8d4">03 / LEARNING ALGORITHMS</text>
-      <text x="704" y="181" font-size="18" font-weight="700">Optimizers · PCA · Naive Bayes</text>
+      <text x="704" y="181" font-size="16" font-weight="700">Optimizers · PCA · Naive Bayes</text>
       <text x="704" y="230" font-size="11" font-weight="700" letter-spacing="1.5" fill="#a5b4fc">02 / NUMERICAL VALIDATION</text>
-      <text x="704" y="252" font-size="18" font-weight="700">Calculus &amp; Numerical GradCheck</text>
+      <text x="704" y="252" font-size="16" font-weight="700">Numerical Gradient Checker &amp; Error Norm</text>
       <text x="704" y="301" font-size="11" font-weight="700" letter-spacing="1.5" fill="#67e8f9">01 / ARRAY FOUNDATION</text>
-      <text x="704" y="323" font-size="18" font-weight="700">NumPy Vectorized Core &amp; Memory Strides</text>
+      <text x="704" y="323" font-size="16" font-weight="700">NumPy Vectorized Core &amp; Memory Strides</text>
     </g>
     <g fill="#91a5c1" font-size="12">
       <text x="704" y="129">Importable functions, exercised by pytest</text>

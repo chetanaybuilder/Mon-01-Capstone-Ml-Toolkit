@@ -1,53 +1,64 @@
 <div align="center">
 
-<img src="./assets/hero-3d.svg" alt="ML-Toolkit: an ultra-3D first-principles machine-learning toolkit banner" width="100%" />
+<img src="./assets/hero-3d.svg" alt="ML-Toolkit — first-principles machine-learning capstone" width="100%" />
 
-### Month 1 Capstone · Python & Math From Scratch
+### Month 1 Capstone · Python Zero to Hero, Data Stack &amp; Math
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-2563EB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![NumPy](https://img.shields.io/badge/NumPy-vectorized-4F46E5?style=for-the-badge&logo=numpy&logoColor=white)](https://numpy.org/)
-[![Tests](https://img.shields.io/badge/tests-13%20passing-059669?style=for-the-badge&logo=pytest&logoColor=white)](#verification-and-testing)
-[![Capstone](https://img.shields.io/badge/Month%201-Capstone-F97316?style=for-the-badge)](#8-month-engineering-roadmap)
-[![No ML frameworks](https://img.shields.io/badge/ML%20frameworks-none-0F172A?style=for-the-badge)](#philosophy)
+[![NumPy only](https://img.shields.io/badge/runtime-NumPy%20only-4F46E5?style=for-the-badge&logo=numpy&logoColor=white)](https://numpy.org/)
+[![Tests](https://img.shields.io/badge/pytest-36%20passing-059669?style=for-the-badge&logo=pytest&logoColor=white)](#verification-and-engineering-invariants)
+[![Capstone](https://img.shields.io/badge/Month%201-Capstone-F97316?style=for-the-badge)](#8-month-ai-ml-engineering-roadmap)
+[![No ML frameworks](https://img.shields.io/badge/ML%20frameworks-none-0F172A?style=for-the-badge)](#first-principles-philosophy)
 
-**A small, transparent ML engine built from NumPy, linear algebra, and tested numerical fundamentals.**
+**A compact, inspectable machine-learning toolkit built from NumPy and tested mathematical primitives.**
 
-[Architecture](#architecture) · [Mathematics](#mathematical-foundations) · [Modules & API](#modules-and-api) · [Verification](#verification-and-testing) · [Installation](#quickstart-and-installation) · [Roadmap](#8-month-engineering-roadmap)
+[Philosophy](#first-principles-philosophy) · [Architecture](#architecture) · [Algorithms](#mathematical-deep-dives) · [API](#complete-public-api) · [Verification](#verification-and-engineering-invariants) · [Quickstart](#quickstart) · [Roadmap](#8-month-ai-ml-engineering-roadmap)
 
 </div>
 
 <img src="./assets/divider-3d.svg" alt="" width="100%" />
 
-## Philosophy
+## First-principles philosophy
 
-`ml-toolkit` is a compact learning project for implementing core machine-learning primitives directly, rather than hiding their mechanics behind a high-level ML framework. NumPy supplies array operations; the repository supplies the update rules, covariance eigendecomposition, Gaussian likelihoods, and finite-difference checks.
+This capstone implements familiar machine-learning building blocks directly, so their state, equations, and numerical behavior can be inspected rather than hidden behind a high-level framework. NumPy provides array storage and linear algebra; the repository implements the update rules, covariance eigendecomposition, class-conditional Gaussian statistics, projections, and finite-difference checks.
 
-The point is not to replace production frameworks. It is to make the math and state transitions inspectable, and to verify the implementations with focused tests.
+The goal is not to replace production ML systems. It is to understand exactly what the code computes and to validate the math with focused tests. The package uses functions (not estimator or optimizer classes) and has NumPy as its only runtime dependency.
 
-| Optimizers | PCA | Gaussian Naive Bayes | Gradient checking |
-|---|---|---|---|
-| Gradient descent, momentum, RMSProp, and Adam updates | Center, form covariance, rank eigenvectors, and project | Estimate per-class Gaussian statistics and compare log posteriors | Compare an analytical gradient with a centered finite difference |
+| Module | Real capabilities | Key implementation detail |
+|---|---|---|
+| `optimizers` | Gradient descent, momentum, RMSProp, and single-step Adam | Explicit NumPy updates; iterative methods return copied weight history |
+| `decomposition.pca` | PCA fit, transform, and fit-transform | Centered covariance matrix and symmetric eigendecomposition with `np.linalg.eigh` |
+| `naive_bayes.gaussian_nb` | Gaussian Naive Bayes fit and prediction | Per-class feature moments and summed log-likelihood plus log prior |
+| `utils.gradient_checker` | Centered numerical gradient and comparison norm | Coordinate-wise symmetric finite differences; caller parameters stay unchanged |
 
 <img src="./assets/divider-3d.svg" alt="" width="100%" />
 
 ## Architecture
 
 <div align="center">
-<img src="./assets/architecture-3d.svg" alt="Exploded isometric view of the ml-toolkit package layers" width="100%" />
+<img src="./assets/architecture-3d.svg" alt="Four-layer exploded view of the NumPy core, numerical gradient validation, algorithms, and public package API" width="100%" />
 </div>
 
-The layers represent the package's learning flow. The repository currently depends on NumPy; `pytest` is an optional test dependency. There is no separate calculus engine or framework abstraction: the gradient checker and algorithms are small, directly callable functions.
+The illustration is a conceptual view of the actual package. There is no separate backend, calculus subsystem, SVD implementation, model-class hierarchy, or benchmark harness: the numerical checker and algorithms are small functions over NumPy arrays.
 
-### Repository layout
+### Repository map
 
 ```text
 ml-toolkit/
 ├── .gitignore
 ├── README.md
+├── assets/
+│   ├── architecture-3d.svg
+│   ├── divider-3d.svg
+│   ├── hero-3d.svg
+│   ├── manifolds-3d.svg
+│   └── optimizers-3d.svg
 ├── examples/
 │   ├── classification_demo.py
 │   ├── optimizer_demo.py
 │   └── pca_demo.py
+├── pyproject.toml
+├── requirements.txt
 ├── src/
 │   └── ml_toolkit/
 │       ├── __init__.py
@@ -66,53 +77,56 @@ ml-toolkit/
 │       └── utils/
 │           ├── __init__.py
 │           └── gradient_checker.py
-├── assets/
-│   ├── architecture-3d.svg
-│   ├── divider-3d.svg
-│   ├── hero-3d.svg
-│   └── optimizers-3d.svg
-├── tests/
-│   ├── test_gradient_checker.py
-│   ├── test_naive_bayes.py
-│   ├── test_optimizers.py
-│   └── test_pca.py
-├── pyproject.toml
-└── requirements.txt
+└── tests/
+    ├── test_gradient_checker.py
+    ├── test_naive_bayes.py
+    ├── test_optimizers.py
+    └── test_pca.py
 ```
+
+The existing `src/` layout is already idiomatic for a small distributable Python library, so it remains in place. Each subpackage explicitly exports its functions, while `ml_toolkit.__init__` re-exports the supported top-level API. `pyproject.toml` requires Python 3.10+, depends on NumPy, and offers `pytest` through the `test` extra.
 
 <img src="./assets/divider-3d.svg" alt="" width="100%" />
 
-## Mathematical foundations
+## Mathematical deep dives
 
-All API names below are the functions implemented in this repository. The public package namespace re-exports these functions from `ml_toolkit`; their parameter lists remain those of the corresponding implementation modules.
+All names and signatures here are grounded in the package source. No model or optimizer classes are provided.
 
 ### Optimizers
 
-An optimizer repeatedly evaluates a gradient and changes the current parameter vector. The implementations here expose their update history for gradient descent, momentum, and RMSProp; Adam exposes its moment state so callers can carry it between steps.
+Each optimizer consumes an array of current weights and a gradient function (except `adam`, which takes a precomputed gradient and state). The iterative methods run a fixed number of updates and retain a copy after each update, allowing callers to inspect convergence without the optimizer mutating their starting array.
 
-<img src="./assets/optimizers-3d.svg" alt="Isometric contour bowl comparing illustrative SGD, Momentum, and Adam optimization trajectories" width="100%" />
+<img src="./assets/optimizers-3d.svg" alt="Illustrative contour bowl comparing gradient descent, momentum, and Adam trajectories; not benchmark data" width="100%" />
 
-For plain gradient descent, momentum, and RMSProp, respectively:
+**Gradient descent** applies a fixed step:
 
 $$
-\theta_{t+1} = \theta_t - \eta g_t,\qquad
-v_t = \mu v_{t-1} + g_t,\quad \theta_{t+1} = \theta_t - \eta v_t
+\theta_{t+1} = \theta_t - \eta g_t
 $$
+
+**Momentum** accumulates an exponentially weighted velocity:
+
+$$
+u_t = \mu u_{t-1} + g_t,\qquad
+\theta_{t+1} = \theta_t - \eta u_t
+$$
+
+**RMSProp** scales each coordinate by an exponentially averaged squared gradient:
 
 $$
 s_t = \beta s_{t-1} + (1-\beta)g_t^2,\qquad
 \theta_{t+1} = \theta_t - \eta\frac{g_t}{\sqrt{s_t}+\epsilon}
 $$
 
-Adam combines first- and second-moment estimates and corrects their initial bias:
+**Adam** combines first and second moments, then corrects their zero-initialization bias:
 
 $$
-m_t = \beta_1m_{t-1}+(1-\beta_1)g_t,\quad
+m_t = \beta_1m_{t-1}+(1-\beta_1)g_t,\qquad
 v_t = \beta_2v_{t-1}+(1-\beta_2)g_t^2
 $$
 $$
-\hat m_t = \frac{m_t}{1-\beta_1^t},\quad
-\hat v_t = \frac{v_t}{1-\beta_2^t},\quad
+\hat m_t = \frac{m_t}{1-\beta_1^t},\qquad
+\hat v_t = \frac{v_t}{1-\beta_2^t},\qquad
 \theta_{t+1} = \theta_t-\eta\frac{\hat m_t}{\sqrt{\hat v_t}+\epsilon}
 $$
 
@@ -120,51 +134,57 @@ $$
 import numpy as np
 from ml_toolkit import adam, gradient_descent, momentum_optimizer, rmsprop
 
-gradient = lambda weights: 2 * weights
-initial = np.array([2.0])
+def quadratic_gradient(weights: np.ndarray) -> np.ndarray:
+    return 2 * weights
 
+initial = np.array([2.0])
 weights, history = gradient_descent(
-    gradient, initial, learning_rate=0.1, steps=25
+    quadratic_gradient, initial, learning_rate=0.1, steps=25
 )
 momentum_weights, momentum_history = momentum_optimizer(
-    gradient, initial, learning_rate=0.1, momentum=0.9, steps=25
+    quadratic_gradient, initial, learning_rate=0.1, momentum=0.9, steps=25
 )
 rms_weights, rms_history = rmsprop(
-    gradient, initial, learning_rate=0.1, steps=10
+    quadratic_gradient, initial, learning_rate=0.1, steps=10
 )
 
-# Adam is a single update; carry parameters and moment arrays across calls.
+# Adam performs one update; pass returned state into the next call.
 parameters = np.array([1.0])
-first_moment = np.zeros_like(parameters)
-second_moment = np.zeros_like(parameters)
-parameters, first_moment, second_moment = adam(
-    parameters, np.array([2.0]), first_moment, second_moment, t=1
+m = np.zeros_like(parameters)
+v = np.zeros_like(parameters)
+parameters, m, v = adam(
+    parameters, np.array([2.0]), m, v, t=1, learning_rate=0.1
 )
 ```
 
 <details>
-<summary>View Mathematical Derivation &amp; Internals</summary>
+<summary>View Step-by-Step Derivation &amp; Internals</summary>
 
-`gradient_descent(gradient_fn, initial_weights, learning_rate=0.1, steps=100)` converts the initial weights to a floating-point NumPy array, applies the gradient update for each step, and appends a copy of every updated vector to `history`. `momentum_optimizer(gradient_fn, initial_weights, learning_rate=0.1, momentum=0.9, steps=100)` starts velocity at zero and accumulates the current gradient with the previous velocity.
+- `gradient_descent(gradient_fn, initial_weights, learning_rate=0.1, steps=100)` converts weights to `float64`, evaluates the gradient at the current weights, subtracts `learning_rate * gradient`, and appends a copy to history.
+- `momentum_optimizer(gradient_fn, initial_weights, learning_rate=0.1, momentum=0.9, steps=100)` starts velocity at zero, accumulates `momentum * velocity + gradient`, then applies the velocity-scaled update.
+- `rmsprop(gradient_fn, intial_weigths, learning_rate=0.1, beta=0.9, epsilon=1e-8, steps=100)` tracks squared gradients and divides each step by their square-root average plus epsilon. The misspelled argument `intial_weigths` is intentionally retained to preserve the existing public keyword signature.
+- `adam(parameters, gradients, m, v, t, learning_rate=0.001, beta1=0.9, beta2=0.999, epsilon=1e-8)` performs one update and returns `(updated_parameters, updated_m, updated_v)`. Callers advance `t` and pass the returned state for later updates.
+- The iterative optimizers validate finite, non-empty arrays, matching gradient shape, positive learning rates, allowed decay values, and non-negative integer step counts. Adam additionally checks all state shapes and requires a one-based positive integer `t`.
 
-`rmsprop(gradient_fn, intial_weigths, learning_rate=0.1, beta=0.9, epsilon=1e-8, steps=100)` tracks an exponentially weighted average of squared gradients. The spelling `intial_weigths` is the actual parameter name in the current function signature.
-
-`adam(parameters, gradients, m, v, t, learning_rate=0.001, beta1=0.9, beta2=0.999, epsilon=1e-8)` performs one update and returns `(parameters, m, v)`. Increment `t` on subsequent calls and pass the returned state back in. In all four implementations, gradients are supplied as NumPy-compatible arrays; there are no optimizer classes.
+The artwork's trajectories are explanatory. No optimizer timing, iteration-to-target, or cross-method speed comparison is measured by this project.
 
 </details>
 
-### PCA with covariance eigendecomposition
+### PCA: covariance eigendecomposition and projection
 
-PCA finds orthogonal directions that explain the largest variance in centered data. This implementation computes a feature covariance matrix, sorts its eigenpairs from greatest to least eigenvalue, and projects centered observations onto the selected eigenvectors. It does **not** implement an SVD code path.
+PCA centers samples, computes the feature covariance, and retains eigenvectors corresponding to the largest eigenvalues. The selected directions are orthogonal; projection maps the centered samples into the chosen lower-dimensional coordinate system.
+
+<img src="./assets/manifolds-3d.svg" alt="PCA eigenvector subspace beside a centered finite-difference gradient-check manifold" width="100%" />
 
 $$
-X_c = X-\mu,\qquad C = \operatorname{cov}(X_c),\qquad
-C v_i = \lambda_i v_i
+X_c = X-\mu,\qquad C=\operatorname{cov}(X_c),\qquad C v_i = \lambda_i v_i
 $$
 $$
 Z = X_c V_k,\qquad
-r_i = \frac{\lambda_i}{\sum_j \lambda_j}
+\mathrm{ratio}_i = \frac{\lambda_i}{\sum_j \lambda_j}
 $$
+
+This repository uses a covariance matrix and `np.linalg.eigh`. Although the hero pills call out PCA, **there is no SVD-based implementation or SVD function**.
 
 ```python
 import numpy as np
@@ -177,25 +197,28 @@ X = np.array([
     [ 2.0,  1.0],
 ])
 
-Z, mean, components, variance, variance_ratio = fit_transform_pca(
-    X, n_components=1
-)
+Z, mean, components, variance, ratio = fit_transform_pca(X, n_components=1)
 new_projection = transform_pca(X, mean, components)
-# Or fit separately: mean, components, variance, ratio = fit_pca(X, 1)
+mean, components, variance, ratio = fit_pca(X, n_components=1)
 ```
 
 <details>
-<summary>View Mathematical Derivation &amp; Internals</summary>
+<summary>View Step-by-Step Derivation &amp; Internals</summary>
 
-`fit_pca(X, n_components)` returns `(mean, components, explained_variance, explained_variance_ratio)`. It centers along axis 0, calls `np.cov(X_centered, rowvar=False)`, uses the symmetric eigensolver `np.linalg.eigh`, sorts eigenvalues descending, then keeps the requested leading eigenvectors. The explained-variance ratio is the selected eigenvalue divided by the sum of all eigenvalues.
-
-`transform_pca(X, mean, components)` centers new data with the supplied training mean and returns `np.dot(X_centered, components)`. `fit_transform_pca(X, n_components)` returns `(X_reduced, mean, components, explained_variance, explained_variance_ratio)`. The code uses NumPy's covariance/eigenvalue implementation; it does not calculate an SVD or expose an SVD API.
+- `fit_pca(X, n_components)` requires a finite two-dimensional matrix with at least two rows and one feature, and a component count from one through the feature count.
+- It computes the feature mean and centers `X`; centering makes covariance measure variation around the observed mean.
+- `np.cov(centered, rowvar=False)` forms feature covariance. `np.atleast_2d` keeps the one-feature case a matrix rather than a scalar.
+- The symmetric eigensolver `np.linalg.eigh` yields eigenvalues and eigenvectors. Sorting eigenvalues descending aligns the leading components with greatest variance.
+- `fit_pca` returns `(mean, components, explained_variance, explained_variance_ratio)`.
+- `transform_pca(X, mean, components)` checks feature dimensions and returns `(X - mean) @ components`.
+- `fit_transform_pca(X, n_components)` composes fit and transform and returns `(projected, mean, components, explained_variance, explained_variance_ratio)`.
+- Constant data has zero total variance; this implementation returns zero explained-variance ratios rather than NaNs.
 
 </details>
 
 ### Gaussian Naive Bayes
 
-Gaussian Naive Bayes estimates a mean and variance for each feature within each observed class, then combines independent-feature Gaussian log-likelihoods with the class log prior. Log space avoids multiplying many small probabilities. The implementation uses a small variance offset (`1e-9`) for numerical stability; it does not apply categorical Laplace smoothing.
+The classifier estimates a Gaussian distribution for each feature within each class, assuming conditional feature independence. Prediction chooses the class with the greatest log prior plus the sum of its feature log-likelihoods. A small variance floor avoids division by zero for constant features.
 
 $$
 \log P(y=c\mid x) \propto \log P(y=c)
@@ -216,17 +239,23 @@ predictions = predict_gaussian_nb(np.array([[0.2], [4.8]]), model)
 ```
 
 <details>
-<summary>View Mathematical Derivation &amp; Internals</summary>
+<summary>View Step-by-Step Derivation &amp; Internals</summary>
 
-`fit_gaussian_nb(X, y)` obtains sorted unique labels with `np.unique`, and returns `(classes, means, variances, priors)`. For each class, it selects `X[y == cls]`, computes the feature-wise mean and population variance (`np.var`, default `ddof=0`) plus `1e-9`, and computes the class frequency divided by the number of samples.
+- `fit_gaussian_nb(X, y)` requires a non-empty, finite 2D feature array and a 1D label vector with one label per row.
+- `np.unique(y)` defines the class order. For each class, the implementation estimates feature means, population variances (`np.var`, default `ddof=0`) plus `VARIANCE_EPS = 1e-9`, and empirical class prior `class_count / sample_count`.
+- The fitted model is the tuple `(classes, means, variances, priors)`.
+- `predict_gaussian_nb(X, model)` validates model dimensions, positive variances and priors, then calculates one log posterior per class and sample.
+- Log likelihoods are summed rather than multiplying tiny densities, mitigating probability underflow; the predicted label is the class at `argmax`.
 
-`predict_gaussian_nb(X, model)` expects that four-element tuple. For every sample and class, it sums feature log-densities and adds the log prior; `np.argmax` selects the class with the greatest score. The result is a NumPy array of predicted class labels.
+This is Gaussian Naive Bayes, not a categorical count model. It has no Laplace-smoothed categorical likelihood.
 
 </details>
 
-### Numerical gradient checking
+### Numerical gradient checker
 
-A gradient checker provides a numerical reference for a gradient derived by hand. For each coordinate, this implementation perturbs the caller's parameter array in both directions, computes a symmetric finite difference, and restores the original value.
+The gradient checker estimates each partial derivative by evaluating the loss on both sides of one coordinate. The symmetric stencil cancels the leading first-order error term, giving second-order truncation error with respect to the step size.
+
+<img src="./assets/manifolds-3d.svg" alt="Gradient-checking loss manifold with tangent plane and plus/minus epsilon secant probes" width="100%" />
 
 $$
 \frac{\partial f}{\partial x_i}
@@ -238,69 +267,89 @@ import numpy as np
 from ml_toolkit import check_gradient, numerical_gradient
 
 parameters = np.array([1.5, -2.0, 0.25])
-loss = lambda values: np.sum(values ** 2)
-analytical = 2 * parameters
+def loss(values: np.ndarray) -> float:
+    return float(np.sum(values**2))
 
-numerical = numerical_gradient(loss, parameters)
-difference_norm = check_gradient(loss, parameters, analytical)
-assert difference_norm < 1e-8
+analytical = 2 * parameters
+numerical = numerical_gradient(loss, parameters, epsilon=1e-5)
+error_norm = check_gradient(loss, parameters, analytical)
+assert error_norm < 1e-8
 ```
 
 <details>
-<summary>View Mathematical Derivation &amp; Internals</summary>
+<summary>View Step-by-Step Derivation &amp; Internals</summary>
 
-`numerical_gradient(loss_function, parameters, epsilon=1e-5)` allocates a floating-point output with the same shape as `parameters`, then perturbs each index by `+epsilon` and `-epsilon`. It restores each coordinate before moving to the next, so the input remains unchanged when `loss_function` does not mutate it.
-
-`check_gradient(loss_function, parameters, analytical_gradient)` calls `numerical_gradient` with its default epsilon and returns the **absolute Euclidean norm** `np.linalg.norm(analytical_gradient - numerical)`. This is not a relative-error metric and the function itself does not enforce a tolerance; callers/tests choose the threshold.
+- `numerical_gradient(loss_function, parameters, epsilon=1e-5)` accepts a non-empty 1D parameter array and a finite positive epsilon.
+- It makes a private `float64` working copy. For each coordinate, it evaluates the loss at `x_i + epsilon` and `x_i - epsilon`, computes the centered quotient, then restores that coordinate.
+- The scalar callback result must be finite. The input array is not modified, including when a callback raises.
+- `check_gradient(loss_function, parameters, analytical_gradient)` verifies matching shape and finite analytic values, invokes the numerical checker with its default epsilon, and returns `np.linalg.norm(analytical - numerical)`.
+- The reported difference is an **absolute Euclidean norm**, not a normalized relative error. The caller chooses the acceptance threshold.
 
 </details>
 
-<img src="./assets/divider-3d.svg" alt="" width="100%" />
+## Complete public API
 
-## Modules and API
+The root namespace (`import ml_toolkit`) exports these functions and `__version__`. Subpackage imports are explicitly supported as well.
 
-The package root (`import ml_toolkit`) re-exports the following names:
+| Export | Signature | Return value |
+|---|---|---|
+| `gradient_descent` | `(gradient_fn, initial_weights, learning_rate=0.1, steps=100)` | `(final_weights, history)` |
+| `momentum_optimizer` | `(gradient_fn, initial_weights, learning_rate=0.1, momentum=0.9, steps=100)` | `(final_weights, history)` |
+| `rmsprop` | `(gradient_fn, intial_weigths, learning_rate=0.1, beta=0.9, epsilon=1e-8, steps=100)` | `(final_weights, history)` |
+| `adam` | `(parameters, gradients, m, v, t, learning_rate=0.001, beta1=0.9, beta2=0.999, epsilon=1e-8)` | `(updated_parameters, m, v)` |
+| `fit_pca` | `(X, n_components)` | `(mean, components, explained_variance, explained_variance_ratio)` |
+| `transform_pca` | `(X, mean, components)` | Projected samples |
+| `fit_transform_pca` | `(X, n_components)` | `(projected, mean, components, explained_variance, explained_variance_ratio)` |
+| `fit_gaussian_nb` | `(X, y)` | `(classes, means, variances, priors)` |
+| `predict_gaussian_nb` | `(X, model)` | Predicted class labels |
+| `numerical_gradient` | `(loss_function, parameters, epsilon=1e-5)` | Numerical gradient array |
+| `check_gradient` | `(loss_function, parameters, analytical_gradient)` | Absolute L2 difference as `float` |
 
-| Public function | Signature / result |
-|---|---|
-| `gradient_descent` | `(gradient_fn, initial_weights, learning_rate=0.1, steps=100)` → final weights, history |
-| `momentum_optimizer` | `(gradient_fn, initial_weights, learning_rate=0.1, momentum=0.9, steps=100)` → final weights, history |
-| `rmsprop` | `(gradient_fn, intial_weigths, learning_rate=0.1, beta=0.9, epsilon=1e-8, steps=100)` → final weights, history |
-| `adam` | `(parameters, gradients, m, v, t, learning_rate=0.001, beta1=0.9, beta2=0.999, epsilon=1e-8)` → updated parameters and moment states |
-| `fit_pca` | `(X, n_components)` → mean, components, variance, variance ratio |
-| `transform_pca` | `(X, mean, components)` → projected data |
-| `fit_transform_pca` | `(X, n_components)` → projected data and fitted PCA values |
-| `fit_gaussian_nb` | `(X, y)` → classes, means, variances, priors |
-| `predict_gaussian_nb` | `(X, model)` → predicted labels |
-| `numerical_gradient` | `(loss_function, parameters, epsilon=1e-5)` → numerical gradient |
-| `check_gradient` | `(loss_function, parameters, analytical_gradient)` → absolute difference norm |
+There are no classes named `SGD`, `Momentum`, `Adam`, `PCA`, or `GaussianNB`; these algorithms are functions. The package does not expose a standalone SVD, autograd engine, train/validation framework, or scoring API.
 
-There are no classes named `SGD`, `Momentum`, `Adam`, or `PCA` in the current package. The corresponding operations are functions. `rmsprop` is also included in the optimizer module and public API.
+## Numerical stability and complexity
 
-## Verification and testing
+Let `n` be sample count, `d` feature/parameter count, `k` retained PCA components, `c` classes, `T` iterative optimizer steps, and `C_f` the cost of one loss evaluation. Complexity is for the implemented dense NumPy paths; optimizer history is included where returned.
 
-Run the test suite from the repository root:
+| Module / operation | Time complexity | Additional space | Numerical guard | Verification in tests |
+|---|---:|---:|---|---|
+| Gradient descent | `O(Td)` | `O(Td)` history + `O(d)` working state | Finite arrays; positive learning rate; exact gradient shape | Quadratic loss decreases; 25 updates and input immutability |
+| Momentum | `O(Td)` | `O(Td)` history + `O(d)` velocity | Momentum in `[0,1)`; finite gradients | Quadratic loss decreases; update count/history |
+| RMSProp | `O(Td)` | `O(Td)` history + `O(d)` squared-gradient state | `beta` in `[0,1)`; `epsilon=1e-8` positive | Quadratic loss decreases; update count/history |
+| Adam | `O(d)` per update | `O(d)` for parameters and two moments | Bias correction; `epsilon=1e-8`; matching shapes | First-step moments and parameter update |
+| PCA fit | `O(nd² + d³)` | `O(nd + d²)` | Finite input; eigenvalue ordering; zero-variance ratio guard | Orthonormal components, ordered variance, 1-feature and constant-data cases |
+| PCA transform | `O(ndk)` | `O(nk)` output | Matching feature dimensions and finite fitted arrays | Projection shape and zero-centered result |
+| Gaussian NB fit | `O(nd)` | `O(cd)` statistics, plus labels/classes | Variance floor `1e-9`; shape and finite checks | Class means, variances, and empirical priors |
+| Gaussian NB predict | `O(ncd)` | `O(n+c)` prediction/score workspace | Log-space scoring; strictly positive variances and priors | Separated classes and variance-sensitive prediction |
+| Numerical gradient | `O(d C_f)` | `O(d)` working array and result | Finite positive epsilon; scalar finite losses; private parameter copy | Quadratic derivative absolute tolerance `1e-8`; exception safety |
+| Gradient comparison | `O(d C_f)` | `O(d)` | Matching finite gradient shapes | Absolute L2 norm `< 1e-8` on quadratic test |
+
+The covariance PCA cost assumes dense `d × d` covariance eigendecomposition. The suite does not measure large-data performance, optimizer convergence rates, classification accuracy benchmarks, or memory usage.
+
+## Verification and engineering invariants
+
+Run the full suite with verbose output:
 
 ```powershell
-python -m pytest
+python -m pytest -v
 ```
 
-The current tests cover optimizer update/state behavior, PCA component ordering and projection shapes, Gaussian Naive Bayes statistics and predictions, and numerical-gradient correctness without input mutation. The repository's gradient-check test asserts an **absolute norm below `1e-8`** for a quadratic example (which is stricter than `1e-7`); this is not a general relative-error guarantee. The audited baseline completed with **13 passing tests**.
+The tests verify package-level exports and version, all four optimizer update paths and history behavior, PCA eigenvector/projection properties and edge conditions, Gaussian statistics and predictions, and finite-difference accuracy and input preservation. The gradient check's tested tolerance is an absolute norm **below `1e-8` for a quadratic objective**, not a universal relative-error guarantee.
 
-| Area | Verified behavior | Scope of current evidence |
-|---|---|---|
-| Optimizers | Updates reduce a simple quadratic objective; Adam's first-step moments and parameter update are checked | Unit tests; no cross-optimizer timing benchmark |
-| PCA | Components are orthonormal and ordered by variance; projection dimensions and fitted return values are checked | Unit tests; no dataset compression benchmark |
-| Gaussian Naive Bayes | Class statistics, priors, and predictions on separated examples are checked | Unit tests; no general accuracy claim |
-| Gradient checker | Numerical derivative agrees with the quadratic analytical gradient; parameters remain unchanged | Unit tests; absolute norm check, not relative error |
+Engineering invariants implemented across the library:
 
-No runtime, accuracy, or memory benchmark suite is present, so this README makes no measured performance claims.
+- Public functions have complete parameter/return annotations and NumPy-style API documentation.
+- Inputs are converted to `float64` where numerical operations require it; malformed dimensions, non-finite numeric arrays, and invalid hyperparameters produce clear `ValueError`s.
+- No optimizer mutates its input weights; each history entry is an independent copy.
+- Gradient arrays must match the parameter shape, preventing accidental broadcasted updates.
+- PCA uses the training mean for projection and handles a one-feature covariance matrix.
+- Gaussian likelihoods are accumulated in log space and constant-feature variance is floored.
+- Numerical finite differences operate on a private copy and restore coordinates before subsequent evaluations.
+- Import order is standard-library, third-party, then local package; `__all__` makes each package surface explicit.
 
-<img src="./assets/divider-3d.svg" alt="" width="100%" />
+## Quickstart
 
-## Quickstart and installation
-
-The package requires Python 3.10 or later and NumPy. `pytest` is available through the `test` optional dependency.
+From the repository root, create a Python 3.10+ environment, install the editable package plus test extra, and run tests:
 
 ```powershell
 git clone https://github.com/chetanaybuilder/Mon-01-Capstone-Ml-Toolkit.git
@@ -308,30 +357,41 @@ cd Mon-01-Capstone-Ml-Toolkit
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install -e ".[test]"
-python -m pytest
+python -m pytest -v
 ```
 
-On Windows PowerShell, if script activation is restricted by local policy, invoke the environment's interpreter directly as `.venv\Scripts\python.exe -m pip install -e ".[test]"` and `.venv\Scripts\python.exe -m pytest`.
+The only runtime dependency is NumPy. The test extra installs `pytest`. If PowerShell script activation is restricted by local policy, invoke `.venv\Scripts\python.exe -m pip install -e ".[test]"` and `.venv\Scripts\python.exe -m pytest -v`.
 
-The runtime dependency can alternatively be installed from the repository's `requirements.txt` (`numpy>=1.24`), but editable installation via `pyproject.toml` is the recommended development setup.
+Run the small examples after installation:
 
-## 8-month engineering roadmap
+```powershell
+python examples\optimizer_demo.py
+python examples\pca_demo.py
+python examples\classification_demo.py
+```
 
-**Month 1 is complete:** Python foundations, the data stack, and mathematical primitives applied in this capstone. The later stages below are a learning progression, not claims about features already implemented in this repository.
+## 8-month AI/ML engineering roadmap
 
 | Month | Focus | Status |
 |---|---|---|
-| 1 | Python Zero to Hero, Data Stack & Math | **COMPLETED** · This project |
-| 2 | Classical ML & Autograd | Upcoming |
-| 3 | Transformers & GPT-Style Language Models | Upcoming |
-| 4 | Fine-Tuning, Evaluation & Alignment | Upcoming |
-| 5 | RAG Systems & Agents | Upcoming |
-| 6 | Multimodal Learning | Upcoming |
-| 7 | Reinforcement Learning & Efficiency | Upcoming |
+| 1 | Python Zero to Hero, Data Stack &amp; Math | **COMPLETED** · This capstone |
+| 2 | Classical ML &amp; Autograd | Upcoming |
+| 3 | Transformers &amp; GPT | Upcoming |
+| 4 | Fine-Tuning &amp; Alignment | Upcoming |
+| 5 | Retrieval-Augmented Generation &amp; Agents | Upcoming |
+| 6 | Multimodal AI | Upcoming |
+| 7 | Reinforcement Learning &amp; Efficiency | Upcoming |
 | 8 | Research Flagship Project | Upcoming |
 
 <div align="center">
 
-**Made for learning by building — one equation, implementation, and test at a time.**
+<img src="./assets/divider-3d.svg" alt="3D Divider" width="100%" />
+
+### Built From First Principles By
+
+**Chetanaybuilder**<br />
+**16 Years Old Builder • Future Founder**
+
+*Month 1 Capstone — 8-Month Deep AI/ML Engineering Roadmap*
 
 </div>
