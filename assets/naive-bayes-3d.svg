@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="360" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
+  <title id="title">Gaussian Naive Bayes in 3D</title>
+  <desc id="desc">A conceptual isometric view of class-conditional Gaussian feature distributions flowing into log-likelihood scoring and a predicted class.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1"><stop stop-color="#08111f"/><stop offset=".58" stop-color="#111a30"/><stop offset="1" stop-color="#201630"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#172943"/><stop offset="1" stop-color="#101528"/></linearGradient>
+    <linearGradient id="cyan" x2="1" y2="1"><stop stop-color="#22d3ee" stop-opacity=".48"/><stop offset="1" stop-color="#818cf8" stop-opacity=".08"/></linearGradient>
+    <linearGradient id="pink" x2="1" y2="1"><stop stop-color="#f472b6" stop-opacity=".42"/><stop offset="1" stop-color="#c084fc" stop-opacity=".08"/></linearGradient>
+    <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fbbf24" stop-opacity=".4"/><stop offset="1" stop-color="#fb923c" stop-opacity=".08"/></linearGradient>
+    <filter id="shadow" x="-.25" y="-.3" width="1.5" height="1.8"><feGaussianBlur in="SourceAlpha" stdDeviation="10" result="blur"/><feOffset dy="9" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <pattern id="grid" width="22" height="18" patternUnits="userSpaceOnUse"><path d="M22 0H0V18" fill="none" stroke="#67dfff" stroke-opacity=".12"/></pattern>
+  </defs>
+  <rect width="1100" height="360" rx="24" fill="url(#background)"/>
+  <path d="M0 312 1100 252v108H0Z" fill="#060a13" opacity=".38"/>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif">
+    <text x="54" y="42" fill="#67e8f9" font-size="11" font-weight="700" letter-spacing="1.8">CLASS-CONDITIONAL DISTRIBUTIONS</text>
+    <text x="648" y="42" fill="#f0abfc" font-size="11" font-weight="700" letter-spacing="1.8">LOG-SPACE CLASSIFICATION</text>
+  </g>
+  <path d="M620 34V321" stroke="#43536e" stroke-opacity=".48" stroke-dasharray="3 7"/>
+  <g filter="url(#shadow)">
+    <path d="M72 248 300 151 554 229 326 317Z" fill="#080d18" stroke="#38bdf8" stroke-opacity=".48"/>
+    <path d="M72 238 300 141 554 219 326 307Z" fill="url(#glass)" stroke="#67e8f9" stroke-opacity=".52"/>
+    <path d="M72 238 326 307 326 317 72 248Z" fill="#0b1424" stroke="#38bdf8" stroke-opacity=".42"/>
+    <path d="M326 307 554 219 554 229 326 317Z" fill="#11152b" stroke="#818cf8" stroke-opacity=".42"/>
+    <path d="M91 237 300 151 535 222 326 294Z" fill="url(#grid)"/>
+  </g>
+  <g fill="none" stroke-width="1.5">
+    <ellipse cx="204" cy="216" rx="72" ry="27" transform="rotate(-23 204 216)" fill="url(#cyan)" stroke="#67e8f9" stroke-opacity=".78"/>
+    <ellipse cx="204" cy="216" rx="52" ry="19" transform="rotate(-23 204 216)" stroke="#67e8f9" stroke-opacity=".58"/>
+    <ellipse cx="204" cy="216" rx="31" ry="11" transform="rotate(-23 204 216)" stroke="#a5f3fc" stroke-opacity=".62"/>
+    <ellipse cx="345" cy="203" rx="68" ry="25" transform="rotate(15 345 203)" fill="url(#pink)" stroke="#f0abfc" stroke-opacity=".75"/>
+    <ellipse cx="345" cy="203" rx="48" ry="18" transform="rotate(15 345 203)" stroke="#f0abfc" stroke-opacity=".55"/>
+    <ellipse cx="345" cy="203" rx="28" ry="10" transform="rotate(15 345 203)" stroke="#fbcfe8" stroke-opacity=".58"/>
+    <ellipse cx="440" cy="246" rx="58" ry="22" transform="rotate(-18 440 246)" fill="url(#gold)" stroke="#fbbf24" stroke-opacity=".75"/>
+    <ellipse cx="440" cy="246" rx="39" ry="15" transform="rotate(-18 440 246)" stroke="#fde68a" stroke-opacity=".55"/>
+  </g>
+  <g fill="#e0fbff" stroke="#08111f" stroke-width="1.2">
+    <circle cx="158" cy="215" r="4" fill="#67e8f9"><animate attributeName="r" values="3;5;3" dur="2.7s" repeatCount="indefinite"/></circle>
+    <circle cx="192" cy="199" r="3.5" fill="#67e8f9"/><circle cx="222" cy="224" r="4" fill="#67e8f9"/>
+    <circle cx="321" cy="194" r="4" fill="#f0abfc"><animate attributeName="r" values="3;5;3" dur="3.2s" repeatCount="indefinite"/></circle>
+    <circle cx="355" cy="215" r="3.5" fill="#f0abfc"/><circle cx="374" cy="191" r="4" fill="#f0abfc"/>
+    <circle cx="419" cy="244" r="4" fill="#fbbf24"><animate attributeName="r" values="3;5;3" dur="2.4s" repeatCount="indefinite"/></circle>
+    <circle cx="452" cy="230" r="3.5" fill="#fbbf24"/><circle cx="466" cy="252" r="3.5" fill="#fbbf24"/>
+  </g>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="700">
+    <text x="132" y="171" fill="#a5f3fc">CLASS A</text>
+    <text x="323" y="160" fill="#fbcfe8">CLASS B</text>
+    <text x="428" y="286" fill="#fde68a">CLASS C</text>
+    <text x="88" y="330" fill="#91a5c1" font-size="10" font-weight="400" letter-spacing="1">FEATURE VALUES · PER-CLASS MEANS AND VARIANCES</text>
+  </g>
+  <g filter="url(#shadow)" font-family="Inter,Segoe UI,Arial,sans-serif">
+    <g transform="translate(662 92)">
+      <path d="M0 18 15 8H122L108 18Z" fill="#253753" stroke="#67e8f9" stroke-opacity=".65"/>
+      <path d="M0 18H108V90H0Z" fill="#112239" stroke="#38bdf8" stroke-opacity=".72"/>
+      <path d="M108 18 122 8V80L108 90Z" fill="#0b1528" stroke="#818cf8" stroke-opacity=".6"/>
+      <text x="54" y="48" text-anchor="middle" fill="#eaf7ff" font-size="12" font-weight="700">FIT MODEL</text>
+      <text x="54" y="68" text-anchor="middle" fill="#9db0ca" font-size="10">class statistics</text>
+    </g>
+    <path d="M790 146H827" stroke="#67e8f9" stroke-width="2" stroke-dasharray="4 5"><animate attributeName="stroke-dashoffset" values="0;-18" dur="1.2s" repeatCount="indefinite"/></path>
+    <g transform="translate(832 92)">
+      <path d="M0 18 15 8H145L131 18Z" fill="#30243f" stroke="#f0abfc" stroke-opacity=".65"/>
+      <path d="M0 18H131V90H0Z" fill="#241a36" stroke="#f472b6" stroke-opacity=".72"/>
+      <path d="M131 18 145 8V80L131 90Z" fill="#17152c" stroke="#818cf8" stroke-opacity=".6"/>
+      <text x="65" y="48" text-anchor="middle" fill="#fff0fa" font-size="12" font-weight="700">SCORE</text>
+      <text x="65" y="68" text-anchor="middle" fill="#c6a9c5" font-size="10">log-likelihood + prior</text>
+    </g>
+    <path d="M981 146H1018" stroke="#f0abfc" stroke-width="2" stroke-dasharray="4 5"><animate attributeName="stroke-dashoffset" values="0;-18" dur="1.2s" repeatCount="indefinite"/></path>
+    <g transform="translate(1016 112)">
+      <circle cx="29" cy="35" r="24" fill="#10243a" stroke="#67e8f9" stroke-width="1.5" filter="url(#glow)"/>
+      <path d="m18 35 8 8 16-18" fill="none" stroke="#a5f3fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="29" y="78" text-anchor="middle" fill="#c5eaff" font-size="10" font-weight="700">ARGMAX</text>
+    </g>
+    <path d="M677 226H1067" stroke="#50627e" stroke-opacity=".5"/>
+    <text x="662" y="252" fill="#91a5c1" font-size="11">Choose the class with the greatest summed log score.</text>
+    <text x="662" y="278" fill="#91a5c1" font-size="10" letter-spacing=".7">CONCEPTUAL MODEL FLOW · NOT MEASURED DATA</text>
+  </g>
+</svg>

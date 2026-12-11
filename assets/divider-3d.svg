@@ -12,4 +12,7 @@
   <path d="M600 10 613 22 600 34 587 22Z" fill="#d9faff" stroke="#67e8f9" stroke-width="1.4" filter="url(#glow)"/>
   <circle cx="600" cy="22" r="3" fill="#fff"/>
   <path d="M130 15H1070M150 29H1050" stroke="#effaff" stroke-opacity=".22"/>
+  <circle r="2.5" fill="#fff" filter="url(#glow)">
+    <animateMotion dur="4.8s" repeatCount="indefinite" path="M116 22H1084"/>
+  </circle>
 </svg>

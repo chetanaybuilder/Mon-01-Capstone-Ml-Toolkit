@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./assets/hero-3d.svg" alt="ML-Toolkit — first-principles machine-learning capstone" width="100%" />
+<img src="./assets/hero-3d.svg" alt="Animated isometric ML-Toolkit banner with a glowing loss landscape and orbiting data particles" width="100%" />
 
 ### Month 1 Capstone · Python Zero to Hero, Data Stack &amp; Math
 
@@ -53,6 +53,7 @@ ml-toolkit/
 │   ├── divider-3d.svg
 │   ├── hero-3d.svg
 │   ├── manifolds-3d.svg
+│   ├── naive-bayes-3d.svg
 │   └── optimizers-3d.svg
 ├── benchmarks/
 │   └── run_benchmarks.py
@@ -173,6 +174,8 @@ The artwork's trajectories are explanatory. No optimizer timing, iteration-to-ta
 
 </details>
 
+<img src="./assets/divider-3d.svg" alt="" width="100%" />
+
 ### PCA: covariance eigendecomposition and projection
 
 PCA centers samples, computes the feature covariance, and retains eigenvectors corresponding to the largest eigenvalues. The selected directions are orthogonal; projection maps the centered samples into the chosen lower-dimensional coordinate system.
@@ -219,9 +222,13 @@ mean, components, variance, ratio = fit_pca(X, n_components=1)
 
 </details>
 
+<img src="./assets/divider-3d.svg" alt="" width="100%" />
+
 ### Gaussian Naive Bayes
 
 The classifier estimates a Gaussian distribution for each feature within each class, assuming conditional feature independence. Prediction chooses the class with the greatest log prior plus the sum of its feature log-likelihoods. A small variance floor avoids division by zero for constant features.
+
+<img src="./assets/naive-bayes-3d.svg" alt="Conceptual isometric view of class-conditional Gaussian distributions feeding log-likelihood scoring and class selection" width="100%" />
 
 $$
 \log P(y=c\mid x) \propto \log P(y=c)
@@ -253,6 +260,8 @@ predictions = predict_gaussian_nb(np.array([[0.2], [4.8]]), model)
 This is Gaussian Naive Bayes, not a categorical count model. It has no Laplace-smoothed categorical likelihood.
 
 </details>
+
+<img src="./assets/divider-3d.svg" alt="" width="100%" />
 
 ### Numerical gradient checker
 
@@ -309,6 +318,8 @@ The root namespace (`import ml_toolkit`) exports these functions and `__version_
 
 There are no classes named `SGD`, `Momentum`, `Adam`, `PCA`, or `GaussianNB`; these algorithms are functions. The package does not expose a standalone SVD, autograd engine, train/validation framework, or scoring API.
 
+<img src="./assets/divider-3d.svg" alt="" width="100%" />
+
 ## Numerical stability and complexity
 
 Let `n` be sample count, `d` feature/parameter count, `k` retained PCA components, `c` classes, `T` iterative optimizer steps, and `C_f` the cost of one loss evaluation. Complexity is for the implemented dense NumPy paths; optimizer history is included where returned.
@@ -352,6 +363,8 @@ These are local microbenchmark observations, not expected or guaranteed runtimes
 python benchmarks\run_benchmarks.py
 ```
 
+<img src="./assets/divider-3d.svg" alt="" width="100%" />
+
 ## Verification
 
 Run the full suite with verbose output:
@@ -363,6 +376,8 @@ python -m pytest -v
 The **13 tests** cover package-level PCA exports/version, optimizer updates, PCA eigenvector ordering and projections, Gaussian class statistics/predictions, and centered finite differences. The gradient test checks an absolute norm **below `1e-8`** for a quadratic example; this is not a general relative-error guarantee.
 
 The iterative optimizers copy their starting weights and record a copy after each update. Adam is a single-step function whose moment arrays are supplied and returned by the caller. The gradient checker temporarily changes the supplied parameter array and restores it after successful evaluations.
+
+<img src="./assets/divider-3d.svg" alt="" width="100%" />
 
 ## Quickstart
 
@@ -378,6 +393,8 @@ python -m pytest -v
 ```
 
 The only runtime dependency is NumPy. The test extra installs `pytest`. If PowerShell script activation is restricted by local policy, invoke `.venv\Scripts\python.exe -m pip install -e ".[test]"` and `.venv\Scripts\python.exe -m pytest -v`.
+
+<img src="./assets/divider-3d.svg" alt="" width="100%" />
 
 ## 8-month AI/ML engineering roadmap
 

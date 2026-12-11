@@ -47,6 +47,19 @@
     </g>
   </g>
   <g transform="translate(724 153)">
+    <g fill="none" stroke="#67e8f9" stroke-opacity=".38">
+      <ellipse cx="183" cy="127" rx="174" ry="43" transform="rotate(-17 183 127)" stroke-width="1.2"/>
+      <ellipse cx="183" cy="127" rx="144" ry="68" transform="rotate(27 183 127)" stroke="#c4b5fd" stroke-opacity=".3" stroke-width="1"/>
+      <path d="M22 127H344M183 35V220" stroke="#67e8f9" stroke-opacity=".12" stroke-dasharray="3 7"/>
+    </g>
+    <g filter="url(#spark)">
+      <circle r="4" fill="#ecfeff" stroke="#67e8f9" stroke-width="1">
+        <animateMotion dur="7s" repeatCount="indefinite" path="M9 127 A174 43 -17 1 0 357 127 A174 43 -17 1 0 9 127"/>
+      </circle>
+      <circle r="3" fill="#f0abfc" stroke="#fff" stroke-width="1">
+        <animateMotion dur="9s" repeatCount="indefinite" path="M39 127 A144 68 27 1 1 327 127 A144 68 27 1 1 39 127"/>
+      </circle>
+    </g>
     <path d="M22 179 C82 140 119 141 167 119 S254 67 320 92" fill="none" stroke="#38bdf8" stroke-opacity=".18" stroke-width="1.5" stroke-dasharray="4 7"/>
     <g fill="none" stroke="#65d9fa" stroke-width="1.3" stroke-opacity=".5">
       <path d="M8 80 C76 28 126 36 183 75 S267 148 343 88"/>
@@ -66,6 +79,7 @@
     <path d="M28 170 C102 121 130 116 172 132 S240 185 315 102" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="5 6" opacity=".75"/>
     <circle r="10" fill="url(#sphere)" stroke="#e0fbff" stroke-width="1.5" filter="url(#spark)">
       <animateMotion dur="5s" repeatCount="indefinite" path="M28 170 C102 121 130 116 172 132 S240 185 315 102"/>
+      <animate attributeName="r" values="8;12;8" dur="2.4s" repeatCount="indefinite"/>
     </circle>
     <circle cx="315" cy="102" r="13" fill="none" stroke="#67e8f9" stroke-opacity=".8"><animate attributeName="r" values="8;18;8" dur="2.5s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;.1;.9" dur="2.5s" repeatCount="indefinite"/></circle>
     <text x="12" y="233" fill="#8ca4c5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" letter-spacing="1">LOSS LANDSCAPE / DESCENT</text>

@@ -47,6 +47,7 @@
 <rect x="259" y="201" width="59.5" height="12" fill="url(#cyan)"/>
 <path d="M318.5 201l8 -6v12l-8 6Z" fill="url(#cyan)"/>
 <path d="M261 203h54.5" stroke="#fff" stroke-opacity=".27"/>
+<circle cx="326.5" cy="198" r="2.2" fill="#e0fbff" filter="url(#shine)"><animate attributeName="opacity" values=".35;1;.35" dur="2.6s" repeatCount="indefinite"/></circle>
 <text x="494" y="209" fill="#e2e8f0" font-size="12" font-weight="700">5.66 ms</text>
 <text x="98" y="258" fill="#dbeafe" font-size="12">Momentum</text>
 <path d="M259 250l8 -6h205l-8 6Z" fill="#243750"/>
@@ -56,6 +57,7 @@
 <rect x="259" y="250" width="70.3" height="12" fill="url(#cyan)"/>
 <path d="M329.3 250l8 -6v12l-8 6Z" fill="url(#cyan)"/>
 <path d="M261 252h65.3" stroke="#fff" stroke-opacity=".27"/>
+<circle cx="337.3" cy="247" r="2.2" fill="#e0fbff" filter="url(#shine)"><animate attributeName="opacity" values=".35;1;.35" dur="2.6s" repeatCount="indefinite"/></circle>
 <text x="494" y="258" fill="#e2e8f0" font-size="12" font-weight="700">6.68 ms</text>
 <text x="98" y="307" fill="#dbeafe" font-size="12">RMSProp</text>
 <path d="M259 299l8 -6h205l-8 6Z" fill="#243750"/>
@@ -65,6 +67,7 @@
 <rect x="259" y="299" width="146.7" height="12" fill="url(#cyan)"/>
 <path d="M405.7 299l8 -6v12l-8 6Z" fill="url(#cyan)"/>
 <path d="M261 301h141.7" stroke="#fff" stroke-opacity=".27"/>
+<circle cx="413.7" cy="296" r="2.2" fill="#e0fbff" filter="url(#shine)"><animate attributeName="opacity" values=".35;1;.35" dur="2.6s" repeatCount="indefinite"/></circle>
 <text x="494" y="307" fill="#e2e8f0" font-size="12" font-weight="700">13.95 ms</text>
 <text x="98" y="356" fill="#dbeafe" font-size="12">Adam</text>
 <path d="M259 348l8 -6h205l-8 6Z" fill="#243750"/>
@@ -74,6 +77,7 @@
 <rect x="259" y="348" width="205.0" height="12" fill="url(#cyan)"/>
 <path d="M464.0 348l8 -6v12l-8 6Z" fill="url(#cyan)"/>
 <path d="M261 350h200.0" stroke="#fff" stroke-opacity=".27"/>
+<circle cx="472.0" cy="345" r="2.2" fill="#e0fbff" filter="url(#shine)"><animate attributeName="opacity" values=".35;1;.35" dur="2.6s" repeatCount="indefinite"/></circle>
 <text x="494" y="356" fill="#e2e8f0" font-size="12" font-weight="700">19.49 ms</text>
 <text x="658" y="228" fill="#dbeafe" font-size="11">PCA fit-transform</text>
 <path d="M838 220l8 -6h180l-8 6Z" fill="#243750"/>
@@ -83,6 +87,7 @@
 <rect x="838" y="220" width="40.0" height="12" fill="url(#pink)"/>
 <path d="M878.0 220l8 -6v12l-8 6Z" fill="url(#pink)"/>
 <path d="M840 222h35.0" stroke="#fff" stroke-opacity=".27"/>
+<circle cx="886.0" cy="217" r="2.2" fill="#e0fbff" filter="url(#shine)"><animate attributeName="opacity" values=".35;1;.35" dur="2.6s" repeatCount="indefinite"/></circle>
 <text x="1092" y="228" text-anchor="end" fill="#e2e8f0" font-size="12" font-weight="700">0.84 ms</text>
 <text x="658" y="298" fill="#dbeafe" font-size="11">Gaussian NB fit + predict</text>
 <path d="M838 290l8 -6h180l-8 6Z" fill="#243750"/>
@@ -92,6 +97,7 @@
 <rect x="838" y="290" width="180.0" height="12" fill="url(#pink)"/>
 <path d="M1018.0 290l8 -6v12l-8 6Z" fill="url(#pink)"/>
 <path d="M840 292h175.0" stroke="#fff" stroke-opacity=".27"/>
+<circle cx="1026.0" cy="287" r="2.2" fill="#e0fbff" filter="url(#shine)"><animate attributeName="opacity" values=".35;1;.35" dur="2.6s" repeatCount="indefinite"/></circle>
 <text x="1092" y="298" text-anchor="end" fill="#e2e8f0" font-size="12" font-weight="700">89.77 ms</text>
 <text x="658" y="368" fill="#dbeafe" font-size="11">Gradient check</text>
 <path d="M838 360l8 -6h180l-8 6Z" fill="#243750"/>
@@ -101,6 +107,7 @@
 <rect x="838" y="360" width="56.6" height="12" fill="url(#pink)"/>
 <path d="M894.6 360l8 -6v12l-8 6Z" fill="url(#pink)"/>
 <path d="M840 362h51.6" stroke="#fff" stroke-opacity=".27"/>
+<circle cx="902.6" cy="357" r="2.2" fill="#e0fbff" filter="url(#shine)"><animate attributeName="opacity" values=".35;1;.35" dur="2.6s" repeatCount="indefinite"/></circle>
 <text x="1092" y="368" text-anchor="end" fill="#e2e8f0" font-size="12" font-weight="700">1.46 ms</text>
 <path d="M98 392H1093" stroke="#43536e" stroke-opacity=".45"/>
 <text x="99" y="408" fill="#91a5c1" font-size="10">PCA: 1,000×16, 4 components · Gaussian NB: fit + predict 1,000×8 / 3 classes · GradCheck: 64 parameters</text>

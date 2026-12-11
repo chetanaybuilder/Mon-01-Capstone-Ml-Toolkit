@@ -102,6 +102,8 @@ def make_chart(optimizer_times: dict[str, float], task_times: dict[str, float]) 
                 f'<rect x="{x}" y="{y}" width="{bar_width:.1f}" height="12" fill="url(#{color})"/>',
                 f'<path d="M{x + bar_width:.1f} {y}l8 -6v12l-8 6Z" fill="url(#{color})"/>',
                 f'<path d="M{x + 2} {y + 2}h{max(0.0, bar_width - 5):.1f}" stroke="#fff" stroke-opacity=".27"/>',
+                f'<circle cx="{x + bar_width + 8:.1f}" cy="{y - 3}" r="2.2" fill="#e0fbff" filter="url(#shine)">'
+                '<animate attributeName="opacity" values=".35;1;.35" dur="2.6s" repeatCount="indefinite"/></circle>',
             ]
         )
 
